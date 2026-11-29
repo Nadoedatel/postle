@@ -1,3 +1,5 @@
+import { MeasurementController } from './measurement/measurement.controller.js';
+import { MeasurementService } from './measurement/measurement.service.js';
 import { Module } from '@nestjs/common';
 import { PrismaService } from './prisma.service.js';
 import { MaterialController } from './material/material.controller.js';
@@ -7,7 +9,7 @@ import { PublicationService } from './publication/publication.service.js';
 
 @Module({
   imports: [],
-  controllers: [MaterialController, PublicationController],
-  providers: [MaterialService, PublicationService, PrismaService],
+  controllers: [MeasurementController, MaterialController, PublicationController],
+  providers: [MeasurementService, MaterialService, PublicationService, PrismaService],
 })
 export class AppModule {}
