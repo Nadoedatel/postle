@@ -1,8 +1,14 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
+  modules: ['@nuxt/eslint'],
   devtools: { enabled: true },
   devServer: { port: 3000 },
-  css: ['~/assets/main.css'],
+  css: [
+    '@fontsource/press-start-2p/400.css',
+    '@fontsource/tiny5/400.css',
+    '~/assets/main.css',
+    '~/assets/typography.css',
+  ],
   runtimeConfig: {
     apiBase: 'http://localhost:3001',
   },
