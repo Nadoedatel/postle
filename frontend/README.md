@@ -73,3 +73,9 @@ bun run preview
 ```
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+
+### Проверки фронтенда
+
+В `frontend` доступны `npm run lint`, `npm run format:check`, `npm run typecheck` и `npm run build`. Для автоформатирования — `npm run format`. ESLint проверяет Vue/TypeScript, Prettier задаёт единое оформление. Настройки согласованы между собой.
+
+Компоненты находятся в `app/components`, загрузка доски — в `app/composables/usePlatformBoard.ts`, типы — в `app/types`, форматирование данных — в `app/utils`, общие метрики — в `app/constants`. Стили разделены в `app/assets`; локальные стили карточки находятся внутри `BoardPost.vue` и используют `scoped`.
