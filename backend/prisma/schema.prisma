@@ -18,11 +18,21 @@ model Material {
   publications Publication[]
 }
 
+model Platform {
+  id             Int           @id @default(autoincrement())
+  name           String
+  normalizedName String        @unique
+  createdAt      DateTime      @default(now())
+  publications   Publication[]
+}
+
 model Publication {
   id          Int      @id @default(autoincrement())
-  namePlatform String
   publishedAt DateTime
   finalText   String?
+
+  platformId Int
+  platform   Platform @relation(fields: [platformId], references: [id])
 
   // Это число хранится в таблице Publication и указывает на Material.id.
   materialId Int
@@ -34,12 +44,12 @@ model Publication {
 }
 
 model StatisticalMeasurement {
-  id            Int      @id @default(autoincrement())
-  measuredAt    DateTime
-  likes         Int
-  comments      Int
-  reposts       Int
-  views         Int
+  id         Int      @id @default(autoincrement())
+  measuredAt DateTime
+  likes      Int
+  comments   Int
+  reposts    Int
+  views      Int
 
   // Каждый замер относится к одной публикации.
   publicationId Int
@@ -54,7 +64,7 @@ model Tag {
 
 // Каждая строка связывает одну публикацию с одним тегом.
 model PublicationTag {
-  id            Int         @id @default(autoincrement())
+  id            Int @id @default(autoincrement())
   publicationId Int
   tagId         Int
 
