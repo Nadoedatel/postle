@@ -4,10 +4,15 @@ export interface Material {
   id: number;
   text: string;
 }
+export interface Platform {
+  id: number;
+  name: string;
+}
 export interface Publication {
   id: number;
   materialId: number;
-  namePlatform: string;
+  platformId: number;
+  platform: Platform;
   publishedAt: string;
   finalText: string | null;
 }

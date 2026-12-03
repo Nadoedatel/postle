@@ -16,6 +16,11 @@ export const ACTION_LABELS = {
   RETRY: 'Повторить',
   REFRESH: 'Обновить',
   ADD_MEASUREMENT: 'Добавить замер',
+  ADD_PLATFORM: 'Добавить площадку',
+  SAVE_PLATFORM: 'Сохранить площадку',
+  PLATFORM_NAME: 'Название площадки',
+  SELECT_PLATFORM: 'Выберите площадку',
+  LOADING_PLATFORMS: 'Загружаем площадки…',
   PUBLICATION_ACTIONS: 'Действия с публикацией',
   CLOSE_PUBLICATION: 'Закрыть публикацию',
 } as const;

@@ -63,7 +63,7 @@ async function savedMeasurement() {
     <header class="card-heading">
       <div>
         <span class="eyebrow">ПУБЛИКАЦИЯ #{{ publication.id }}</span>
-        <h3>{{ publication.namePlatform }}</h3>
+        <h3>{{ publication.platform.name }}</h3>
         <p class="muted">{{ formatDate(publication.publishedAt) }}</p>
       </div>
       <div class="actions">
@@ -172,7 +172,7 @@ async function savedMeasurement() {
     <MeasurementHistory
       v-if="expanded && measurements.length"
       :measurements="measurements"
-      :platform="publication.namePlatform"
+      :platform="publication.platform.name"
       @edit="editor = $event"
       @remove="
         confirming = $event;

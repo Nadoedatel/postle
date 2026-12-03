@@ -1,6 +1,6 @@
 .BoardPost {
   position: relative;
-  background: #33343b;
+  background: rgb(51 52 59 / 86%);
   border: 0.0625rem solid #696b76;
   box-shadow: 0.1875rem 0.1875rem 0 #15161a;
   padding: 1rem;
@@ -16,7 +16,7 @@
   font:
     0.875rem/1.5 system-ui,
     sans-serif;
-  color: #bec5b1;
+  color: var(--accent-cool);
 }
 .post-menu {
   position: relative;
@@ -151,11 +151,11 @@
 }
 .no-measurements {
   padding: 0.875rem;
-  border: 0.0625rem dashed #797d6e;
+  border: 0.0625rem dashed color-mix(in srgb, var(--accent-warm) 60%, #797d6e);
   font:
     0.9375rem/1.6 system-ui,
     sans-serif;
-  color: #c7cdb8;
+  color: var(--accent-warm);
 }
 .delta-caption {
   font:

@@ -28,7 +28,7 @@ const metrics = metricDefinitions;
 const columns = computed(() => {
   const groups = new Map<string, { name: string; entries: BoardEntry[] }>();
   for (const entry of entries.value) {
-    const name = entry.publication.namePlatform.trim();
+    const name = entry.publication.platform.name.trim();
     const key = name.toLocaleLowerCase();
     if (!groups.has(key)) groups.set(key, { name, entries: [] });
     if (
@@ -70,7 +70,7 @@ const incomplete = computed(() => entries.value.some((entry) => entry.failed));
           <div>
             <span class="eyebrow">УПРАВЛЕНИЕ ПУБЛИКАЦИЕЙ</span>
             <h2 id="publication-dialog-title">
-              {{ focused.publication.namePlatform }} / пост #{{ focused.publication.id }}
+              {{ focused.publication.platform.name }} / пост #{{ focused.publication.id }}
             </h2>
           </div>
           <button
