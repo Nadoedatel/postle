@@ -8,6 +8,10 @@ import { PublicationController } from './publication/publication.controller.js';
 import { PublicationService } from './publication/publication.service.js';
 import { PlatformController } from './platform/platform.controller.js';
 import { PlatformService } from './platform/platform.service.js';
+import { ThreadsController } from './integration/threads/threads.controller.js';
+import { ThreadsConnectionService } from './integration/threads/threads-connection.service.js';
+import { ThreadsApiService } from './integration/threads/threads-api.service.js';
+import { ThreadsSyncService } from './integration/threads/threads-sync.service.js';
 
 @Module({
   imports: [],
@@ -16,12 +20,16 @@ import { PlatformService } from './platform/platform.service.js';
     MaterialController,
     PublicationController,
     PlatformController,
+    ThreadsController,
   ],
   providers: [
     MeasurementService,
     MaterialService,
     PublicationService,
     PlatformService,
+    ThreadsConnectionService,
+    ThreadsSyncService,
+    ThreadsApiService,
     PrismaService,
   ],
 })
