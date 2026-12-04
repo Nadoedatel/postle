@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   gap: 2.8125rem;
-  padding: 0 2rem;
+  padding: 0 4rem 0 2rem;
   min-height: 3.5rem;
   border-bottom: 0.125rem solid #595a62;
   background: rgb(39 40 45 / 92%);
@@ -141,7 +141,7 @@ main {
 }
 @media (max-width: 43.75rem) {
   .topbar {
-    padding: 0.9375rem 1.125rem;
+    padding: 0.9375rem 4.25rem 0.9375rem 1.125rem;
     gap: 1.25rem;
     flex-wrap: wrap;
   }
@@ -192,6 +192,21 @@ main {
     gap: 0.9375rem;
   }
   .topbar nav {
-    flex-wrap: wrap;
+    display: grid;
+    flex-basis: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-left: 0;
+    width: 100%;
+    gap: 0.25rem;
+  }
+  .topbar nav button {
+    min-width: 0;
+    padding: 0.5rem 0.25rem;
+    font-size: 0.6875rem;
+    white-space: nowrap;
+  }
+  .topbar nav button svg,
+  .topbar nav .badge {
+    display: none;
   }
 }

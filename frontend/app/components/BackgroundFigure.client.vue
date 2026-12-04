@@ -33,6 +33,13 @@ let animationFrame: number | undefined;
 let lastFrameTime = 0;
 let disposed = false;
 let motionPreference: MediaQueryList | undefined;
+let finePointer: MediaQueryList | undefined;
+let targetTiltX = 0;
+let targetTiltY = 0;
+let currentTiltX = 0;
+let currentTiltY = 0;
+let rotationX = 0;
+let rotationY = 0;
 const geometries: Disposable[] = [];
 const materials: Disposable[] = [];
 
@@ -52,8 +59,12 @@ function drawFrame(timestamp: number) {
   if (timestamp - lastFrameTime >= 1000 / 30) {
     const elapsed = lastFrameTime ? Math.min(timestamp - lastFrameTime, 50) : 16;
     lastFrameTime = timestamp;
-    figure.rotation.y += elapsed * 0.000055;
-    figure.rotation.x += elapsed * 0.000014;
+    rotationY += elapsed * 0.000055;
+    rotationX += elapsed * 0.000014;
+    currentTiltX += (targetTiltX - currentTiltX) * 0.035;
+    currentTiltY += (targetTiltY - currentTiltY) * 0.035;
+    figure.rotation.y = rotationY + currentTiltX;
+    figure.rotation.x = rotationX + currentTiltY;
     renderer.render(scene, camera);
   }
 
@@ -100,11 +111,26 @@ function handleVisibilityChange() {
   syncAnimation();
 }
 
+function handlePointerMove(event: PointerEvent) {
+  if (!finePointer?.matches || prefersReducedMotion.value || paused.value) return;
+
+  targetTiltX = ((event.clientX / window.innerWidth) * 2 - 1) * 0.07;
+  targetTiltY = ((event.clientY / window.innerHeight) * 2 - 1) * 0.045;
+}
+
+function resetPointerTilt() {
+  targetTiltX = 0;
+  targetTiltY = 0;
+}
+
 onMounted(async () => {
   motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  finePointer = window.matchMedia('(pointer: fine)');
   prefersReducedMotion.value = motionPreference.matches;
   motionPreference.addEventListener('change', updateMotionPreference);
   window.addEventListener('resize', resizeScene);
+  window.addEventListener('pointermove', handlePointerMove, { passive: true });
+  window.addEventListener('blur', resetPointerTilt);
   document.addEventListener('visibilitychange', handleVisibilityChange);
 
   let THREE;
@@ -212,6 +238,8 @@ onBeforeUnmount(() => {
   if (animationFrame !== undefined) cancelAnimationFrame(animationFrame);
   motionPreference?.removeEventListener('change', updateMotionPreference);
   window.removeEventListener('resize', resizeScene);
+  window.removeEventListener('pointermove', handlePointerMove);
+  window.removeEventListener('blur', resetPointerTilt);
   document.removeEventListener('visibilitychange', handleVisibilityChange);
   geometries.forEach((geometry) => geometry.dispose());
   materials.forEach((material) => material.dispose());
@@ -220,8 +248,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="figure-stage" aria-hidden="true">
-    <canvas ref="canvas" class="figure-canvas" />
+  <div
+    class="figure-stage"
+    aria-hidden="true"
+  >
+    <canvas
+      ref="canvas"
+      class="figure-canvas"
+    />
   </div>
   <button
     v-if="ready && !prefersReducedMotion"
@@ -231,8 +265,16 @@ onBeforeUnmount(() => {
     :title="paused ? 'Включить вращение фона' : 'Остановить вращение фона'"
     @click="toggleAnimation"
   >
-    <Play v-if="paused" :size="16" :stroke-width="2.5" />
-    <Pause v-else :size="16" :stroke-width="2.5" />
+    <Play
+      v-if="paused"
+      :size="16"
+      :stroke-width="2.5"
+    />
+    <Pause
+      v-else
+      :size="16"
+      :stroke-width="2.5"
+    />
   </button>
 </template>
 
@@ -262,8 +304,8 @@ onBeforeUnmount(() => {
 .motion-toggle {
   position: fixed;
   z-index: 2;
-  right: 1rem;
-  top: 0.5rem;
+  right: calc(1rem + env(safe-area-inset-right));
+  top: calc(0.5rem + env(safe-area-inset-top));
   display: grid;
   width: 2.5rem;
   height: 2.5rem;

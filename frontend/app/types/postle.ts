@@ -20,6 +20,7 @@ export type Measurement = Record<MetricKey, number> & {
   id: number;
   publicationId: number;
   measuredAt: string;
+  availableMetrics?: string[];
 };
 export type EditorKind = 'material' | 'publication' | 'measurement';
 export interface BoardEntry {

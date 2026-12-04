@@ -3,7 +3,7 @@ import { ACTION_LABELS } from '~/constants/texts';
 import { Plus, History, Pencil, Trash2 } from '@lucide/vue';
 import { metricIcons } from '~/constants/metricIcons';
 import { metricDefinitions } from '~/constants/metrics';
-import { errorMessage, formatDate } from '~/utils/postle';
+import { errorMessage, formatDate, publicationPlatformName } from '~/utils/postle';
 import type { Publication, Measurement } from '~/types/postle';
 const props = defineProps<{
   publication: Publication;
@@ -25,6 +25,11 @@ const confirming = ref<number | 'publication' | null>(null);
 const busy = ref(false);
 const error = ref('');
 const expanded = ref(props.initialAction === 'history');
+const deleteTrigger = ref<HTMLElement | null>(null);
+const cancelDeleteButton = useTemplateRef<HTMLButtonElement>('cancelDelete');
+const historyToggle = useTemplateRef<HTMLButtonElement>('historyToggle');
+const confirmationTitleId = useId();
+const confirmationDescriptionId = useId();
 const latest = computed(() => measurements.value.at(-1));
 const publicationEndpoint = computed(
   () =>
@@ -57,13 +62,25 @@ async function savedMeasurement() {
   await refresh();
   emit('measurementsChanged');
 }
+function requestDelete(target: number | 'publication') {
+  deleteTrigger.value =
+    document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  confirming.value = target;
+  error.value = '';
+}
+watch(confirming, async (target) => {
+  await nextTick();
+  if (target !== null) cancelDeleteButton.value?.focus();
+  else if (deleteTrigger.value?.isConnected) deleteTrigger.value.focus();
+  else if (historyToggle.value?.isConnected) historyToggle.value.focus();
+});
 </script>
 <template>
   <article class="publication-card">
     <header class="card-heading">
       <div>
         <span class="eyebrow">ПУБЛИКАЦИЯ #{{ publication.id }}</span>
-        <h3>{{ publication.platform.name }}</h3>
+        <h3>{{ publicationPlatformName(publication) }}</h3>
         <p class="muted">{{ formatDate(publication.publishedAt) }}</p>
       </div>
       <div class="actions">
@@ -73,10 +90,7 @@ async function savedMeasurement() {
         </button>
         <button
           class="danger-text"
-          @click="
-            confirming = 'publication';
-            error = '';
-          "
+          @click="requestDelete('publication')"
         >
           <Trash2 />
           {{ ACTION_LABELS.DELETE }}
@@ -147,6 +161,7 @@ async function savedMeasurement() {
         {{ ACTION_LABELS.ADD_MEASUREMENT }}
       </button>
       <button
+        ref="historyToggle"
         :aria-expanded="expanded"
         @click="expanded = !expanded"
       >
@@ -172,26 +187,26 @@ async function savedMeasurement() {
     <MeasurementHistory
       v-if="expanded && measurements.length"
       :measurements="measurements"
-      :platform="publication.platform.name"
+      :platform="publicationPlatformName(publication)"
       @edit="editor = $event"
-      @remove="
-        confirming = $event;
-        error = '';
-      "
+      @remove="requestDelete"
     />
     <div
       v-if="confirming !== null"
       class="confirmation"
-      role="group"
-      aria-label="Подтверждение удаления"
+      role="dialog"
+      aria-modal="false"
+      :aria-labelledby="confirmationTitleId"
+      :aria-describedby="confirmationDescriptionId"
     >
-      <p>
+      <p :id="confirmationTitleId">
         {{
           confirming === 'publication'
             ? 'Удалить публикацию? Сначала нужно удалить её замеры.'
             : 'Удалить этот замер? Действие нельзя отменить.'
         }}
       </p>
+      <p :id="confirmationDescriptionId">Действие нельзя отменить.</p>
       <p
         v-if="error"
         role="alert"
@@ -208,6 +223,7 @@ async function savedMeasurement() {
           {{ busy ? ACTION_LABELS.DELETING : ACTION_LABELS.DELETE }}
         </button>
         <button
+          ref="cancelDelete"
           :disabled="busy"
           @click="confirming = null"
         >

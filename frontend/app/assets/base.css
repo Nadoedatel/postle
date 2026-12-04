@@ -10,6 +10,8 @@
   --accent: #c0cb91;
   --accent-cool: #84d9cf;
   --accent-warm: #efa28e;
+  --accent-violet: #bec4ff;
+  --accent-blue: #93c9f4;
 }
 * {
   box-sizing: border-box;
@@ -40,13 +42,17 @@ button {
 }
 @media (hover: hover) and (pointer: fine) {
   body {
-    cursor: url('/cursors/postle-arrow.svg') 4 2, auto;
+    cursor:
+      url('/cursors/postle-arrow.svg') 4 2,
+      auto;
   }
   button:not(:disabled),
   a,
   summary,
   select {
-    cursor: url('/cursors/postle-hand.svg') 10 3, pointer;
+    cursor:
+      url('/cursors/postle-hand.svg') 10 3,
+      pointer;
   }
   input,
   textarea {
@@ -163,6 +169,11 @@ h3 {
 .confirmation {
   margin-top: 1.0625rem;
   font-size: 1.0625rem;
+  border-inline-start: 0.25rem solid var(--accent-warm);
+  background: color-mix(in srgb, var(--accent-warm) 10%, #27282e);
+}
+.confirmation > p:first-child {
+  margin-top: 0;
 }
 .danger-text {
   color: #ffc1b6;

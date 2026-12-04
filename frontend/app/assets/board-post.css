@@ -5,6 +5,7 @@
   box-shadow: 0.1875rem 0.1875rem 0 #15161a;
   padding: 1rem;
   margin-bottom: 1rem;
+  border-top: 0.125rem solid color-mix(in srgb, var(--platform) 60%, #696b76);
 }
 .post-header {
   display: flex;
@@ -121,6 +122,18 @@
   align-items: center;
   gap: 0.5rem;
   flex-wrap: wrap;
+}
+.card-metrics > div:nth-child(1) dd {
+  color: var(--accent-cool);
+}
+.card-metrics > div:nth-child(2) dd {
+  color: var(--accent-warm);
+}
+.card-metrics > div:nth-child(3) dd {
+  color: var(--accent-blue);
+}
+.card-metrics > div:nth-child(4) dd {
+  color: var(--accent-violet);
 }
 .card-metrics small {
   font:

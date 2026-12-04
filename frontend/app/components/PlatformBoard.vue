@@ -4,6 +4,7 @@ import { Plus, RefreshCw, X } from '@lucide/vue';
 import { PLATFORM_ACCENTS } from '~/constants/platforms';
 import { metricDefinitions } from '~/constants/metrics';
 import type { Material, BoardEntry } from '~/types/postle';
+import { publicationPlatformName } from '~/utils/postle';
 const props = defineProps<{ materials: Material[] }>();
 const emit = defineEmits<{ open: [materialId: number]; create: [] }>();
 const { entries, loading, error, load } = usePlatformBoard(() => props.materials);
@@ -28,7 +29,7 @@ const metrics = metricDefinitions;
 const columns = computed(() => {
   const groups = new Map<string, { name: string; entries: BoardEntry[] }>();
   for (const entry of entries.value) {
-    const name = entry.publication.platform.name.trim();
+    const name = publicationPlatformName(entry.publication);
     const key = name.toLocaleLowerCase();
     if (!groups.has(key)) groups.set(key, { name, entries: [] });
     if (
@@ -70,7 +71,9 @@ const incomplete = computed(() => entries.value.some((entry) => entry.failed));
           <div>
             <span class="eyebrow">УПРАВЛЕНИЕ ПУБЛИКАЦИЕЙ</span>
             <h2 id="publication-dialog-title">
-              {{ focused.publication.platform.name }} / пост #{{ focused.publication.id }}
+              {{ publicationPlatformName(focused.publication) }} / пост #{{
+                focused.publication.id
+              }}
             </h2>
           </div>
           <button

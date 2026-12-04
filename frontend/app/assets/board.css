@@ -53,6 +53,18 @@ textarea:focus-visible,
   margin-top: 0.625rem;
   color: #e1e8ce;
 }
+.overview-cell:nth-child(2) strong {
+  color: var(--accent-cool);
+}
+.overview-cell:nth-child(3) strong {
+  color: var(--accent-warm);
+}
+.overview-cell:nth-child(4) strong {
+  color: var(--accent-blue);
+}
+.overview-cell:nth-child(5) strong {
+  color: var(--accent-violet);
+}
 .board-filter {
   display: flex;
   align-items: center;
