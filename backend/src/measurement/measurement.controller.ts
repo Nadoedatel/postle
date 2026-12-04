@@ -12,22 +12,35 @@ export class MeasurementController {
   }
 
   @Get(':id')
-  getMeasurement(@Param('publicationId', ParseIntPipe) publicationId: number, @Param('id', ParseIntPipe) id: number) {
+  getMeasurement(
+    @Param('publicationId', ParseIntPipe) publicationId: number,
+    @Param('id', ParseIntPipe) id: number
+  ) {
     return this.service.getMeasurement(publicationId, id);
   }
 
   @Post()
-  createMeasurement(@Param('publicationId', ParseIntPipe) publicationId: number, @Body({ schema: createMeasurementSchema }) dto: CreateMeasurementDto) {
+  createMeasurement(
+    @Param('publicationId', ParseIntPipe) publicationId: number,
+    @Body({ schema: createMeasurementSchema }) dto: CreateMeasurementDto
+  ) {
     return this.service.createMeasurement(publicationId, dto);
   }
 
   @Put(':id')
-  updateMeasurement(@Param('publicationId', ParseIntPipe) publicationId: number, @Param('id', ParseIntPipe) id: number, @Body({ schema: createMeasurementSchema }) dto: CreateMeasurementDto) {
+  updateMeasurement(
+    @Param('publicationId', ParseIntPipe) publicationId: number,
+    @Param('id', ParseIntPipe) id: number,
+    @Body({ schema: createMeasurementSchema }) dto: CreateMeasurementDto
+  ) {
     return this.service.updateMeasurement(publicationId, id, dto);
   }
 
   @Delete(':id')
-  deleteMeasurement(@Param('publicationId', ParseIntPipe) publicationId: number, @Param('id', ParseIntPipe) id: number) {
+  deleteMeasurement(
+    @Param('publicationId', ParseIntPipe) publicationId: number,
+    @Param('id', ParseIntPipe) id: number
+  ) {
     return this.service.deleteMeasurement(publicationId, id);
   }
 }

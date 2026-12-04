@@ -1,14 +1,16 @@
 .app-shell {
   min-height: 100vh;
+  position: relative;
+  z-index: 1;
 }
 .topbar {
   display: flex;
   align-items: center;
   gap: 2.8125rem;
-  padding: 0 2rem;
+  padding: 0 4rem 0 2rem;
   min-height: 3.5rem;
   border-bottom: 0.125rem solid #595a62;
-  background: #27282d;
+  background: rgb(39 40 45 / 92%);
 }
 .brand {
   display: flex;
@@ -76,31 +78,31 @@ main {
   display: grid;
   grid-template-columns: 16.25rem minmax(0, 1fr);
   border: 0.0625rem solid #5a5c66;
-  background: #27282d;
+  background: rgb(39 40 45 / 88%);
   min-height: 40.625rem;
   box-shadow: 0.25rem 0.25rem 0 #131417;
 }
 .material-list {
   border-right: 0.0625rem solid #5a5c66;
   padding: 1.125rem 0.875rem;
-  background: #25262a;
+  background: rgb(37 38 42 / 88%);
 }
 .list-count {
   font-size: 0.875rem;
-  color: #b1b2bd;
+  color: var(--accent-cool);
   margin: 1.25rem 0.375rem 0.75rem;
 }
 .material-item {
   display: block;
   width: 100%;
   text-align: left;
-  background: #2d2e34;
+  background: rgb(45 46 52 / 88%);
   padding: 0.9375rem;
   margin: 0 0 0.75rem;
   border: 0.0625rem solid #555761;
 }
 .material-item.active {
-  background: #3b4034;
+  background: rgb(59 64 52 / 90%);
   border-color: var(--accent);
 }
 .material-preview {
@@ -139,7 +141,7 @@ main {
 }
 @media (max-width: 43.75rem) {
   .topbar {
-    padding: 0.9375rem 1.125rem;
+    padding: 0.9375rem 4.25rem 0.9375rem 1.125rem;
     gap: 1.25rem;
     flex-wrap: wrap;
   }
@@ -190,6 +192,21 @@ main {
     gap: 0.9375rem;
   }
   .topbar nav {
-    flex-wrap: wrap;
+    display: grid;
+    flex-basis: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-left: 0;
+    width: 100%;
+    gap: 0.25rem;
+  }
+  .topbar nav button {
+    min-width: 0;
+    padding: 0.5rem 0.25rem;
+    font-size: 0.6875rem;
+    white-space: nowrap;
+  }
+  .topbar nav button svg,
+  .topbar nav .badge {
+    display: none;
   }
 }

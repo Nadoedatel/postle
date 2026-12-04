@@ -33,6 +33,18 @@
   font-size: 1.6875rem;
   color: #d5dfb4;
 }
+.metrics > div:nth-child(1) strong {
+  color: var(--accent-cool);
+}
+.metrics > div:nth-child(2) strong {
+  color: var(--accent-warm);
+}
+.metrics > div:nth-child(3) strong {
+  color: var(--accent-blue);
+}
+.metrics > div:nth-child(4) strong {
+  color: var(--accent-violet);
+}
 .metrics span {
   display: block;
   font-size: 0.875rem;

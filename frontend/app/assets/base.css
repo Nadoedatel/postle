@@ -8,6 +8,10 @@
   --muted: #b1b1bb;
   --panel: #2a2b30;
   --accent: #c0cb91;
+  --accent-cool: #84d9cf;
+  --accent-warm: #efa28e;
+  --accent-violet: #bec4ff;
+  --accent-blue: #93c9f4;
 }
 * {
   box-sizing: border-box;
@@ -17,6 +21,7 @@ body {
 }
 button,
 input,
+select,
 textarea {
   font: inherit;
 }
@@ -30,14 +35,55 @@ button {
   font-weight: 700;
   border-radius: 0;
   box-shadow: 0.125rem 0.125rem 0 #111216;
+  transition:
+    background-color 140ms ease-out,
+    border-color 140ms ease-out,
+    color 140ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor:
+      url('/cursors/postle-arrow.svg') 4 2,
+      auto;
+  }
+  button:not(:disabled),
+  a,
+  summary,
+  select {
+    cursor:
+      url('/cursors/postle-hand.svg') 10 3,
+      pointer;
+  }
+  input,
+  textarea {
+    cursor: text;
+  }
 }
 button:hover {
   background: #45464d;
   border-color: #c0cb91;
 }
-button:active {
-  transform: translate(0.0625rem, 0.0625rem);
-  box-shadow: 0.0625rem 0.0625rem 0 #111216;
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition:
+      transform 120ms ease-out,
+      box-shadow 120ms ease-out,
+      background-color 140ms ease-out,
+      border-color 140ms ease-out,
+      color 140ms ease-out;
+  }
+  button:not(:disabled):hover {
+    transform: translateY(-0.0625rem);
+  }
+}
+button:active:not(:disabled) {
+  transform: translateY(0.0625rem) scale(0.98);
+  box-shadow: 0 0 #111216;
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active:not(:disabled) {
+    transform: none;
+  }
 }
 button:disabled {
   cursor: wait;
@@ -123,6 +169,11 @@ h3 {
 .confirmation {
   margin-top: 1.0625rem;
   font-size: 1.0625rem;
+  border-inline-start: 0.25rem solid var(--accent-warm);
+  background: color-mix(in srgb, var(--accent-warm) 10%, #27282e);
+}
+.confirmation > p:first-child {
+  margin-top: 0;
 }
 .danger-text {
   color: #ffc1b6;

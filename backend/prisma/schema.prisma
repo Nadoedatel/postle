@@ -18,11 +18,32 @@ model Material {
   publications Publication[]
 }
 
+model Platform {
+  id             Int                @id @default(autoincrement())
+  name           String
+  normalizedName String             @unique
+  createdAt      DateTime           @default(now())
+  publications   Publication[]
+  connections    SocialConnection[]
+}
+
 model Publication {
-  id          Int      @id @default(autoincrement())
-  namePlatform String
-  publishedAt DateTime
-  finalText   String?
+  id                    Int      @id @default(autoincrement())
+  publishedAt           DateTime
+  finalText             String?
+  externalId            String?
+  permalink             String?
+  mediaType             String?
+  mediaUrl              String?
+  isReply               Boolean  @default(false)
+  replyRootExternalId   String?
+  replyParentExternalId String?
+
+  platformId Int
+  platform   Platform @relation(fields: [platformId], references: [id])
+
+  socialConnectionId Int?
+  socialConnection   SocialConnection? @relation(fields: [socialConnectionId], references: [id], onDelete: SetNull)
 
   // Это число хранится в таблице Publication и указывает на Material.id.
   materialId Int
@@ -31,19 +52,53 @@ model Publication {
 
   measurements StatisticalMeasurement[]
   tags         PublicationTag[]
+
+  @@unique([platformId, externalId])
+  @@index([socialConnectionId])
 }
 
 model StatisticalMeasurement {
-  id            Int      @id @default(autoincrement())
-  measuredAt    DateTime
-  likes         Int
-  comments      Int
-  reposts       Int
-  views         Int
+  id               Int      @id @default(autoincrement())
+  measuredAt       DateTime
+  likes            Int
+  comments         Int
+  reposts          Int
+  views            Int
+  quotes           Int      @default(0)
+  shares           Int      @default(0)
+  source           String   @default("MANUAL")
+  availableMetrics String[] @default([])
 
   // Каждый замер относится к одной публикации.
   publicationId Int
   publication   Publication @relation(fields: [publicationId], references: [id])
+}
+
+model SocialConnection {
+  id                   Int       @id @default(autoincrement())
+  platformId           Int
+  providerUserId       String
+  username             String
+  encryptedAccessToken String
+  tokenExpiresAt       DateTime
+  lastSyncedAt         DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  platform     Platform      @relation(fields: [platformId], references: [id], onDelete: Restrict)
+  publications Publication[]
+
+  @@unique([platformId, providerUserId])
+}
+
+model OAuthState {
+  id        Int      @id @default(autoincrement())
+  provider  String
+  stateHash String   @unique
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([provider, expiresAt])
 }
 
 model Tag {
@@ -54,7 +109,7 @@ model Tag {
 
 // Каждая строка связывает одну публикацию с одним тегом.
 model PublicationTag {
-  id            Int         @id @default(autoincrement())
+  id            Int @id @default(autoincrement())
   publicationId Int
   tagId         Int
 

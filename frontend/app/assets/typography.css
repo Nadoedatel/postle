@@ -51,6 +51,7 @@ button {
 .post-title-button,
 .text-toggle,
 input,
+select,
 textarea {
   font-family: var(--font-body);
 }

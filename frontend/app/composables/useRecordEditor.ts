@@ -1,7 +1,7 @@
 import { MILLISECONDS_PER_MINUTE } from '~/constants/editor';
 import { METRIC_KEYS, metricDefinitions } from '~/constants/metrics';
 import { errorMessage } from '~/utils/postle';
-import type { EditorKind, Material, Publication, Measurement } from '~/types/postle';
+import type { EditorKind, Material, Measurement, Platform, Publication } from '~/types/postle';
 
 /** Manages form defaults, payload conversion and persistence for a single editor instance. */
 export function useRecordEditor(
@@ -12,8 +12,13 @@ export function useRecordEditor(
   const error = ref('');
   const record = props.record;
   const material = record && 'text' in record ? record : undefined;
-  const publication = record && 'namePlatform' in record ? record : undefined;
+  const publication = record && 'platformId' in record ? record : undefined;
   const measurement = record && 'measuredAt' in record ? record : undefined;
+  const platforms = ref<Platform[]>([]);
+  const platformsLoading = ref(false);
+  const platformName = ref('');
+  const addingPlatform = ref(false);
+  const isPlatformFormOpen = ref(false);
   function localDate(value?: string) {
     const date = value ? new Date(value) : new Date();
     return new Date(date.getTime() - date.getTimezoneOffset() * MILLISECONDS_PER_MINUTE)
@@ -22,7 +27,7 @@ export function useRecordEditor(
   }
   const form = reactive({
     text: material?.text ?? '',
-    namePlatform: publication?.namePlatform ?? '',
+    platformId: publication?.platformId ?? (null as number | null),
     date: localDate(publication?.publishedAt ?? measurement?.measuredAt),
     finalText: publication?.finalText ?? '',
     [METRIC_KEYS.LIKES]: measurement?.[METRIC_KEYS.LIKES] ?? 0,
@@ -30,7 +35,63 @@ export function useRecordEditor(
     [METRIC_KEYS.REPOSTS]: measurement?.[METRIC_KEYS.REPOSTS] ?? 0,
     [METRIC_KEYS.VIEWS]: measurement?.[METRIC_KEYS.VIEWS] ?? 0,
   });
+  const selectedPlatformId = computed({
+    get: () => form.platformId?.toString() ?? '',
+    set: (value: string) => {
+      form.platformId = value ? Number(value) : null;
+    },
+  });
   const counters = metricDefinitions;
+
+  async function loadPlatforms() {
+    platformsLoading.value = true;
+
+    try {
+      platforms.value = await $fetch<Platform[]>('/api/backend/platforms');
+    } catch (cause) {
+      error.value = errorMessage(cause);
+    } finally {
+      platformsLoading.value = false;
+    }
+  }
+
+  async function createPlatform() {
+    if (addingPlatform.value) return;
+
+    const name = platformName.value.trim();
+    if (!name) {
+      error.value = 'Введите название площадки.';
+      return;
+    }
+
+    addingPlatform.value = true;
+    error.value = '';
+
+    try {
+      const platform = await $fetch<Platform>('/api/backend/platforms', {
+        method: 'POST',
+        body: { name },
+      });
+
+      platforms.value = [...platforms.value, platform].sort((a, b) =>
+        a.name.localeCompare(b.name, 'ru'),
+      );
+      form.platformId = platform.id;
+      platformName.value = '';
+      isPlatformFormOpen.value = false;
+    } catch (cause) {
+      error.value = errorMessage(cause);
+    } finally {
+      addingPlatform.value = false;
+    }
+  }
+
+  if (props.kind === 'publication') {
+    onMounted(() => {
+      void loadPlatforms();
+    });
+  }
+
   async function submit() {
     if (busy.value) return;
     error.value = '';
@@ -38,8 +99,16 @@ export function useRecordEditor(
       error.value = 'Введите текст материала.';
       return;
     }
-    if (props.kind === 'publication' && !form.namePlatform.trim()) {
-      error.value = 'Введите название площадки.';
+    if (props.kind === 'publication' && form.platformId === null) {
+      error.value = 'Выберите площадку для публикации.';
+      return;
+    }
+    if (props.kind === 'publication' && platformsLoading.value) {
+      error.value = 'Дождитесь загрузки площадок.';
+      return;
+    }
+    if (props.kind === 'publication' && addingPlatform.value) {
+      error.value = 'Дождитесь сохранения площадки.';
       return;
     }
     busy.value = true;
@@ -55,7 +124,7 @@ export function useRecordEditor(
         body =
           props.kind === 'publication'
             ? {
-                namePlatform: form.namePlatform.trim(),
+                platformId: form.platformId,
                 publishedAt: date.toISOString(),
                 ...(form.finalText.trim() ? { finalText: form.finalText.trim() } : {}),
               }
@@ -75,5 +144,18 @@ export function useRecordEditor(
       busy.value = false;
     }
   }
-  return { busy, error, form, counters, submit };
+  return {
+    busy,
+    error,
+    form,
+    counters,
+    platforms,
+    platformsLoading,
+    platformName,
+    addingPlatform,
+    isPlatformFormOpen,
+    selectedPlatformId,
+    createPlatform,
+    submit,
+  };
 }

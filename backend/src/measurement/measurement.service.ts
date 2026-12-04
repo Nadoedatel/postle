@@ -3,6 +3,8 @@ import { PrismaService } from '../prisma.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import type { CreateMeasurementDto } from './dto/create.measurement.dto.js';
 
+const manuallyEnteredMetrics = ['views', 'likes', 'comments', 'reposts'];
+
 @Injectable()
 export class MeasurementService {
   constructor(private readonly prisma: PrismaService) {}
@@ -53,6 +55,8 @@ export class MeasurementService {
       return await this.prisma.statisticalMeasurement.create({
         data: {
           ...dto,
+          source: 'MANUAL',
+          availableMetrics: manuallyEnteredMetrics,
           publicationId
         }
       });
@@ -74,7 +78,13 @@ export class MeasurementService {
           id,
           publicationId
         },
-        data: dto
+        data: {
+          ...dto,
+          quotes: 0,
+          shares: 0,
+          source: 'MANUAL',
+          availableMetrics: manuallyEnteredMetrics
+        }
       });
     } catch (error) {
       if (

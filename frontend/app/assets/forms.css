@@ -24,6 +24,7 @@ label {
   margin-bottom: 1rem;
 }
 input,
+select,
 textarea {
   display: block;
   width: 100%;
@@ -40,6 +41,7 @@ textarea {
   resize: vertical;
 }
 input:user-invalid,
+select:user-invalid,
 textarea:user-invalid {
   border-color: #ffb2ab;
 }

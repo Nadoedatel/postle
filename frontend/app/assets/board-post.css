@@ -1,10 +1,11 @@
 .BoardPost {
   position: relative;
-  background: #33343b;
+  background: rgb(51 52 59 / 86%);
   border: 0.0625rem solid #696b76;
   box-shadow: 0.1875rem 0.1875rem 0 #15161a;
   padding: 1rem;
   margin-bottom: 1rem;
+  border-top: 0.125rem solid color-mix(in srgb, var(--platform) 60%, #696b76);
 }
 .post-header {
   display: flex;
@@ -16,7 +17,7 @@
   font:
     0.875rem/1.5 system-ui,
     sans-serif;
-  color: #bec5b1;
+  color: var(--accent-cool);
 }
 .post-menu {
   position: relative;
@@ -122,6 +123,18 @@
   gap: 0.5rem;
   flex-wrap: wrap;
 }
+.card-metrics > div:nth-child(1) dd {
+  color: var(--accent-cool);
+}
+.card-metrics > div:nth-child(2) dd {
+  color: var(--accent-warm);
+}
+.card-metrics > div:nth-child(3) dd {
+  color: var(--accent-blue);
+}
+.card-metrics > div:nth-child(4) dd {
+  color: var(--accent-violet);
+}
 .card-metrics small {
   font:
     0.8125rem/1.4 system-ui,
@@ -151,11 +164,11 @@
 }
 .no-measurements {
   padding: 0.875rem;
-  border: 0.0625rem dashed #797d6e;
+  border: 0.0625rem dashed color-mix(in srgb, var(--accent-warm) 60%, #797d6e);
   font:
     0.9375rem/1.6 system-ui,
     sans-serif;
-  color: #c7cdb8;
+  color: var(--accent-warm);
 }
 .delta-caption {
   font:

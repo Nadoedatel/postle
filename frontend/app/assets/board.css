@@ -28,7 +28,7 @@ textarea:focus-visible,
 .overview-stats {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  background: #292a2f;
+  background: rgb(41 42 47 / 88%);
   border: 0.0625rem solid #55565d;
   box-shadow: 0.25rem 0.25rem 0 #131417;
   margin-bottom: 1.875rem;
@@ -52,6 +52,18 @@ textarea:focus-visible,
   font-weight: 700;
   margin-top: 0.625rem;
   color: #e1e8ce;
+}
+.overview-cell:nth-child(2) strong {
+  color: var(--accent-cool);
+}
+.overview-cell:nth-child(3) strong {
+  color: var(--accent-warm);
+}
+.overview-cell:nth-child(4) strong {
+  color: var(--accent-blue);
+}
+.overview-cell:nth-child(5) strong {
+  color: var(--accent-violet);
 }
 .board-filter {
   display: flex;
@@ -83,7 +95,7 @@ textarea:focus-visible,
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background: #26272c;
+  background: rgb(38 39 44 / 88%);
   border: 0.0625rem solid #5a5c64;
   box-shadow: 0.25rem 0.25rem 0 #121316;
   min-height: 33.75rem;
@@ -94,7 +106,7 @@ textarea:focus-visible,
   gap: 0.75rem;
   padding: 1.0625rem 1rem;
   border-bottom: 0.125rem solid var(--platform);
-  background: #303137;
+  background: rgb(48 49 55 / 88%);
 }
 .platform-heading h2 {
   font-size: 1.3125rem;
@@ -124,7 +136,7 @@ textarea:focus-visible,
   flex: 1;
 }
 .board-post {
-  background: #33343b;
+  background: rgb(51 52 59 / 86%);
   border: 0.0625rem solid #696b76;
   box-shadow: 0.1875rem 0.1875rem 0 #15161a;
   margin-bottom: 1.0625rem;

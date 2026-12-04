@@ -4,8 +4,9 @@ import { Plus, RefreshCw, X } from '@lucide/vue';
 import { PLATFORM_ACCENTS } from '~/constants/platforms';
 import { metricDefinitions } from '~/constants/metrics';
 import type { Material, BoardEntry } from '~/types/postle';
+import { publicationPlatformName } from '~/utils/postle';
 const props = defineProps<{ materials: Material[] }>();
-const emit = defineEmits<{ open: [materialId: number]; create: [] }>();
+const emit = defineEmits<{ open: [materialId: number]; create: []; refresh: [] }>();
 const { entries, loading, error, load } = usePlatformBoard(() => props.materials);
 const query = ref('');
 const dialog = useTemplateRef<HTMLDialogElement>('publicationDialog');
@@ -28,7 +29,7 @@ const metrics = metricDefinitions;
 const columns = computed(() => {
   const groups = new Map<string, { name: string; entries: BoardEntry[] }>();
   for (const entry of entries.value) {
-    const name = entry.publication.namePlatform.trim();
+    const name = publicationPlatformName(entry.publication);
     const key = name.toLocaleLowerCase();
     if (!groups.has(key)) groups.set(key, { name, entries: [] });
     if (
@@ -70,7 +71,9 @@ const incomplete = computed(() => entries.value.some((entry) => entry.failed));
           <div>
             <span class="eyebrow">УПРАВЛЕНИЕ ПУБЛИКАЦИЕЙ</span>
             <h2 id="publication-dialog-title">
-              {{ focused.publication.namePlatform }} / пост #{{ focused.publication.id }}
+              {{ publicationPlatformName(focused.publication) }} / пост #{{
+                focused.publication.id
+              }}
             </h2>
           </div>
           <button
@@ -122,7 +125,7 @@ const incomplete = computed(() => entries.value.some((entry) => entry.failed));
       role="alert"
     >
       {{ error }}
-      <button @click="load">{{ ACTION_LABELS.RETRY }}</button>
+      <button @click="emit('refresh')">{{ ACTION_LABELS.RETRY }}</button>
     </div>
     <template v-else>
       <div
@@ -162,7 +165,7 @@ const incomplete = computed(() => entries.value.some((entry) => entry.failed));
           />
         </label>
         <span class="eyebrow">{{ columns.length }} ПЛОЩАДОК / ПОСЛЕДНИЕ ЗАМЕРЫ</span>
-        <button @click="load">
+        <button @click="emit('refresh')">
           <RefreshCw />
           {{ ACTION_LABELS.REFRESH }}
         </button>

@@ -4,10 +4,15 @@ export interface Material {
   id: number;
   text: string;
 }
+export interface Platform {
+  id: number;
+  name: string;
+}
 export interface Publication {
   id: number;
   materialId: number;
-  namePlatform: string;
+  platformId: number;
+  platform: Platform;
   publishedAt: string;
   finalText: string | null;
 }
@@ -15,6 +20,7 @@ export type Measurement = Record<MetricKey, number> & {
   id: number;
   publicationId: number;
   measuredAt: string;
+  availableMetrics?: string[];
 };
 export type EditorKind = 'material' | 'publication' | 'measurement';
 export interface BoardEntry {
