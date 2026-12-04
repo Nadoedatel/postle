@@ -6,7 +6,7 @@ import { metricDefinitions } from '~/constants/metrics';
 import type { Material, BoardEntry } from '~/types/postle';
 import { publicationPlatformName } from '~/utils/postle';
 const props = defineProps<{ materials: Material[] }>();
-const emit = defineEmits<{ open: [materialId: number]; create: [] }>();
+const emit = defineEmits<{ open: [materialId: number]; create: []; refresh: [] }>();
 const { entries, loading, error, load } = usePlatformBoard(() => props.materials);
 const query = ref('');
 const dialog = useTemplateRef<HTMLDialogElement>('publicationDialog');
@@ -125,7 +125,7 @@ const incomplete = computed(() => entries.value.some((entry) => entry.failed));
       role="alert"
     >
       {{ error }}
-      <button @click="load">{{ ACTION_LABELS.RETRY }}</button>
+      <button @click="emit('refresh')">{{ ACTION_LABELS.RETRY }}</button>
     </div>
     <template v-else>
       <div
@@ -165,7 +165,7 @@ const incomplete = computed(() => entries.value.some((entry) => entry.failed));
           />
         </label>
         <span class="eyebrow">{{ columns.length }} ПЛОЩАДОК / ПОСЛЕДНИЕ ЗАМЕРЫ</span>
-        <button @click="load">
+        <button @click="emit('refresh')">
           <RefreshCw />
           {{ ACTION_LABELS.REFRESH }}
         </button>

@@ -124,6 +124,7 @@ async function removeMaterial() {
         :materials="materials"
         @open="openMaterial"
         @create="newMaterial"
+        @refresh="refresh"
       />
       <AnalyticsDashboard
         v-if="view === 'analytics' && !loadError && status !== 'pending'"
