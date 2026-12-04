@@ -177,6 +177,43 @@ export class PublicationService {
     }
   }
 
+  async assignPublicationMaterial(publicationId: number, materialId: number) {
+    const material = await this.prisma.material.findUnique({
+      where: { id: materialId },
+      select: { id: true },
+    });
+
+    if (!material) {
+      throw new NotFoundException(`Материал с id ${materialId} не найден`);
+    }
+
+    try {
+      return await this.prisma.publication.update({
+        where: { id: publicationId },
+        data: { materialId: material.id },
+        include: {
+          platform: {
+            select: {
+              id: true,
+              name: true,
+            },
+          },
+        },
+      });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw new NotFoundException(
+          `Публикация с id ${publicationId} не найдена`,
+        );
+      }
+
+      throw error;
+    }
+  }
+
   private async ensurePlatformExists(platformId: number) {
     const platform = await this.prisma.platform.findUnique({
       where: { id: platformId },

@@ -6,6 +6,7 @@ import { MaterialController } from './material/material.controller.js';
 import { MaterialService } from './material/material.service.js';
 import { PublicationController } from './publication/publication.controller.js';
 import { PublicationService } from './publication/publication.service.js';
+import { PublicationAssociationController } from './publication/publication-association.controller.js';
 import { PlatformController } from './platform/platform.controller.js';
 import { PlatformService } from './platform/platform.service.js';
 import { ThreadsController } from './integration/threads/threads.controller.js';
@@ -19,6 +20,7 @@ import { ThreadsSyncService } from './integration/threads/threads-sync.service.j
     MeasurementController,
     MaterialController,
     PublicationController,
+    PublicationAssociationController,
     PlatformController,
     ThreadsController,
   ],
